@@ -1,0 +1,65 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/scenes/Menu.gd" id="1"]
+
+[node name="Menu" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.101961, 0.101961, 0.180392, 1)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 80.0
+offset_top = 121.0
+offset_right = 880.0
+offset_bottom = 181.0
+theme_override_font_sizes/font_size = 52
+theme_override_colors/font_color = Color(1, 0.419608, 0.207843, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Ninja Numbers"
+
+[node name="Subtitle" type="Label" parent="."]
+offset_left = 80.0
+offset_top = 223.0
+offset_right = 880.0
+offset_bottom = 263.0
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8, 0.8, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Solve the math — defeat the enemies!"
+
+[node name="BestScore" type="Label" parent="."]
+offset_left = 80.0
+offset_top = 271.0
+offset_right = 880.0
+offset_bottom = 301.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
+
+[node name="PlayButton" type="Button" parent="."]
+offset_left = 360.0
+offset_top = 315.0
+offset_right = 600.0
+offset_bottom = 387.0
+theme_override_font_sizes/font_size = 32
+text = "PLAY"
+
+[node name="SettingsButton" type="Button" parent="."]
+offset_left = 380.0
+offset_top = 400.0
+offset_right = 580.0
+offset_bottom = 444.0
+theme_override_font_sizes/font_size = 20
+text = "SETTINGS"
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
