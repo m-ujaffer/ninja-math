@@ -115,7 +115,8 @@ legacy/          (git tag only: v1-2d) — the old 2D game is not kept in the tr
 2. **M1 – Vertical slice. This is the go/no-go on the look.**
    - One handcrafted Sumwood room: iso camera, lighting, fog.
    - The player moves, attacks and dodges.
-   - One enemy type (CC0 KayKit skeleton, restyled) and the Sum Volley power with the Math Challenge panel.
+   - One enemy type and the Sum Volley power with the Math Challenge panel.
+   - *As built:* characters are made from boxes in code (`VoxelModel`) and blocks come from a generated 16 px atlas. KayKit's smooth low-poly style didn't match the voxel look. Pivot names match a Blockbench rig, so `.glb` models can replace these later.
    - Desktop and tablet controls.
    - Check performance on a mid-range tablet before going further.
 3. **M2 – Combat and math systems.**

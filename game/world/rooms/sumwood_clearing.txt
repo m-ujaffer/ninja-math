@@ -1,0 +1,25 @@
+# name: Sumwood Clearing
+# realm: sumwood
+# M1 vertical-slice room. See RoomData.gd for the legend.
+ T  B  T WWWWWWWWDDWWWWWWWW T  B T
+B  T  BWW.....,,,,,,.....WWB T  B
+ T  WWW....E..,,,,......E..WWW T
+B  WW..R......,,,,..........RWW B
+T WW.....L....,,,,....L.......WW
+ BW....................T.......W
+TW...T......mmmm...............WB
+ W.........mmmmmm.....E........W
+BW..E.....mm~~~~mm.............W
+ W........m~~~~~~m.....R.......W
+TW,,,,,,,,m~~~~~~m,,,,,,,,,,,,,W
+ W,,,,,,,,,m~~~~m,,,,,,,,,,,,,,W
+BW.........mmmmm........L......WT
+ W....L..........R.............W
+TW..........E..........T...E...W
+ W...T.........................WB
+BWW..........,,,,.........R..WW
+ TWW....R....,,,,...........WWT
+B  WW........,,P,........L.WW  B
+ T  WWW......,,,,.......WWW  T
+B  T  WWW....,,,,....WWWW  T  B
+ T  B   WWWWWWWWWWWWWWW   B  T

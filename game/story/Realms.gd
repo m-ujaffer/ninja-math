@@ -15,7 +15,7 @@ const REALMS := [
 		"warden": "Tallyroot",
 		"warden_title": "Moss Golem",
 		"power": "sum_volley",
-		"palette": {"sky": Color("1d2b3a"), "fog": Color("2f4a3a"), "light": Color("ffd27a")},
+		"palette": {"sky": Color("0e1420"), "fog": Color("1c2a30"), "light": Color("ffc880")},
 	},
 	{
 		"slug": "hollow_peaks",

@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="Ninja Numbers: The Shattered Abacus"
-run/main_scene="res://game/Main.tscn"
-config/features=PackedStringArray("4.3", "Mobile")
+run/main_scene="res://game/world/Level.tscn"
+config/features=PackedStringArray("4.8", "Mobile")
 boot_splash/bg_color=Color(0.0549, 0.0314, 0.0941, 1)
 config/icon="res://assets/icons/icon-512.png"
 
@@ -21,6 +21,7 @@ config/icon="res://assets/icons/icon-512.png"
 GameState="*res://game/autoload/GameState.gd"
 Sfx="*res://game/autoload/Sfx.gd"
 InputSetup="*res://game/autoload/InputSetup.gd"
+TimeFx="*res://game/autoload/TimeFx.gd"
 
 [display]
 
@@ -29,6 +30,10 @@ window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation="landscape"
+
+[gui]
+
+theme/custom_font="res://assets/fonts/PressStart2P-Regular.ttf"
 
 [input_devices]
 
