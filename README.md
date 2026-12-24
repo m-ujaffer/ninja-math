@@ -1,43 +1,36 @@
-# Ninja Numbers
+# Ninja Numbers: The Shattered Abacus
 
-A math-practice arcade game built in Godot 4.3. A ninja runs through a scrolling side-view level, fighting off flying enemies (karasu, dragons) by answering arithmetic equations before they attack.
+An educational math action-RPG in Godot 4. It has voxel art, an isometric camera, and math-powered abilities. The full design and milestones are in [`docs/REVAMP_PLAN.md`](docs/REVAMP_PLAN.md).
 
-## Gameplay
+> The original 2D side-scroller is preserved at git tag **`v1-2d`** (`git checkout v1-2d`).
 
-- Enemies approach and an equation appears (`add`, `subtract`, `multiply`, `divide` depending on level).
-- Pick the correct answer from a set of multiple-choice options to strike the enemy; a wrong answer costs a life.
-- Clear the level's question quota to advance. Difficulty (operations, number range, scroll speed) increases each level; after the fixed levels, an endless "Chaos Dojo" mode ramps difficulty indefinitely.
-- Score is boosted by combos and speed bonuses for fast correct answers.
+## Status
 
-## Project structure
+**M0 (prep) is done:**
+- The repo is cleaned up.
+- The math, difficulty and mastery layer is ported from v1.
+- The save format is versioned and migrates the old save file.
+- Unit tests are written.
+
+Next up is **M1**, the vertical slice: one Sumwood Grove room with the iso camera, player combat and the Sum Volley power.
+
+## Layout
 
 ```
-scenes/            Scene files (.tscn) — Boot, Menu, Game, GameOver, LevelIntro, LevelComplete
-scenes/objects/     Reusable scene components (Ninja, Enemy, EquationDisplay, ParallaxBg)
-scripts/autoload/   Global singletons (GameState, Sfx)
-scripts/scenes/     Per-scene controller scripts
-scripts/systems/    Core gameplay logic (MathEngine for equation generation, LevelManager for level/difficulty config)
-scripts/objects/    Scripts for reusable scene components
-scripts/config/     Shared constants (Constants.gd)
-scripts/util/       Utilities (SpriteSheetLoader)
-assets/sprites/     Character, environment, UI, and FX sprite sheets
-assets/audio/       Music and sound effects
-assets/icons/       App icons
-docs/asset-spec.md  Spritesheet dimensions/frame-count spec for all assets
+game/autoload/   GameState (run state + save IO), SaveData (versioned save), Sfx, InputSetup
+game/math/       MathEngine (problems + distractors), Difficulty (answer-band curve), MasteryTracker (spaced repetition)
+game/story/      Realms (campaign data: 5 realms x 4 missions)
+game/...         player/, enemies/, combat/, world/, bosses/, meta/, ui/  (filled in from M1)
+tests/unit/      GUT tests
+assets/audio/    v1 audio (kept until the M8 audio pass)
 ```
 
 ## Running
 
-Requires [Godot 4.3](https://godotengine.org/) (GL Compatibility renderer).
-
-**Editor:** Open Godot, choose "Import", select this folder's `project.godot`, then press Play (▶) in the top-right — it launches the `Boot` scene automatically (set as the project's main scene).
-
-**Command line:** from this directory, run:
+Requires Godot 4.3+ (Mobile renderer).
 
 ```sh
-godot4 .            # open the project in the editor
-godot4 --path . -e  # equivalent, explicit editor flag
-godot4 --path .      # run the game directly, skipping the editor
+godot --path .                                   # run
+godot --headless --path . --quit-after 120       # smoke test
+godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests/unit -gexit   # unit tests (needs GUT in addons/)
 ```
-
-(Substitute the `godot4` binary path/name for your install if it isn't on your `PATH`.)

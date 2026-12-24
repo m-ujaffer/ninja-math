@@ -10,30 +10,34 @@ config_version=5
 
 [application]
 
-config/name="Ninja Numbers"
-run/main_scene="res://scenes/Boot.tscn"
-config/features=PackedStringArray("4.3", "GL Compatibility")
-boot_splash/bg_color=Color(0.101961, 0.101961, 0.180392, 1)
+config/name="Ninja Numbers: The Shattered Abacus"
+run/main_scene="res://game/Main.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+boot_splash/bg_color=Color(0.0549, 0.0314, 0.0941, 1)
 config/icon="res://assets/icons/icon-512.png"
 
 [autoload]
 
-GameState="*res://scripts/autoload/GameState.gd"
-Sfx="*res://scripts/autoload/Sfx.gd"
+GameState="*res://game/autoload/GameState.gd"
+Sfx="*res://game/autoload/Sfx.gd"
+InputSetup="*res://game/autoload/InputSetup.gd"
 
 [display]
 
-window/size/viewport_width=960
-window/size/viewport_height=540
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 window/handheld/orientation="landscape"
 
-[gui]
+[input_devices]
 
-theme/custom="res://default_theme.tres"
+pointing/emulate_touch_from_mouse=false
 
 [rendering]
 
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
 textures/canvas_textures/default_texture_filter=0
-renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=true
+anti_aliasing/quality/msaa_3d=1
